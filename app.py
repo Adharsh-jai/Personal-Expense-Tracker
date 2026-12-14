@@ -1,4 +1,5 @@
 import json
+import os
 import sqlite3
 from datetime import datetime
 from pathlib import Path
@@ -8,7 +9,9 @@ from flask import Flask, jsonify, request, send_from_directory
 
 app = Flask(__name__)
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "expense_tracker.db"
+DATA_DIR = Path(os.environ.get("DATA_DIR", BASE_DIR))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+DATABASE = DATA_DIR / "expense_tracker.db"
 LEGACY_DATA_FILE = BASE_DIR / "data.json"
 
 
@@ -61,7 +64,7 @@ def initialize_database():
 
 @app.get("/")
 def index():
-    return send_from_directory(BASE_DIR, "index.html")
+    return send_from_directory(BASE_DIR, "./Frontend/index.html")
 
 
 @app.get("/api/data")
@@ -133,4 +136,4 @@ def delete_expense(expense_id):
 initialize_database()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)
