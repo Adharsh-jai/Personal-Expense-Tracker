@@ -1,5 +1,8 @@
 venv/
-docker-compose.yaml
-Dockerfile
-/Frontend/Dockerfile
 expense_tracker.db
+.terraform.lock.hcl
+.terraform/
+dev.pem
+main.tf
+terraform.tfstate.d/
+terraform.tfvars
